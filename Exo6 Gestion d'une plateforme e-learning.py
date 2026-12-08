@@ -1,51 +1,60 @@
-class Apprenant:
-     def __init__(self, nom, identifiant):
-        self.nom = nom
-        self.identifiant = identifiant
+class Module:
+    def __init__(self, titre, duree):
+        self.titre = titre
+        self.duree = duree
+        
+class formation:
+    def __init__(self, intitule):
+        self.intitule = intitule
         self.modules = []
         
-     def inscire(self, module):
-         self.modules.append(module)
-         
-     def afficher_module(self):
-         print(f"Nom:" , self.nom)
-         print(f"Identifiant:", self.identifiant)
-         print(f"Module suivis :")
-         for module in self.modules:
-             print(module.titre, module.nombre_heures, "heures")
+    def ajouter_modules(self, module):
+        self.modules.append(module)
+                   
+    def duree_totale(self):
+        return sum(module.duree for module in self.modules)
+    
+class Apprenant:
+    def __init__(self, nom):
+        self.nom = nom
+        self.formation = []
+        
+    def s_inscrire(self, formation):
+         if formation in self.formation:
+            print(f"{self.nom} est inscrit(e) a {formation.intitule}.")
+         else:
+             self.formation.append(formation)
+             print(f"{self.nom} s'inscrit a {formation.intitule}.")
              
-             
-class Module:
-    def __init__(self, titre, nombre_heures):
-        self.titre = titre
-        self.nombre_heures = nombre_heures
-        
-    def afficher_modules(self):
-         for apprenant in self.apprenant:
-            apprenant.afficher_details()
-            
-apprenant1 = Apprenant("Mika", "A1")
-apprenant2 = Apprenant("Mioty", "A2")
+    def afficher_parcours(self):
+        print(f"\n=== Parcours de {self.nom} ===")
+        if not self.formation:
+            print("Aucun formation suivie.")
+            return
+        for formation in self.formation:
+            print(f"- {formation.intitule} ({formation.duree_totale()}h)")
+            for module in formation.modules:
+             print(f" -{module.titre} {module.duree}h")
+                      
+
+python_dev = formation("Python Debutant")
+python_dev.ajouter_modules(Module("Bases", 12))
+python_dev.ajouter_modules(Module("Programmation orientee", 11))
+python_dev.ajouter_modules(Module("TP", 15))
 
 
-module1 = Module("Couture", 20)
-module2 = Module("Information", 15)
-module3 = Module("Coiffure", 10)
+web_formation = formation("Devellopement Web")
+web_formation.ajouter_modules(Module("HTML et CSS", 14))
+web_formation.ajouter_modules(Module("JavaScript", 14))
+web_formation.ajouter_modules(Module("Mode.JS", 12))
 
-apprenant1.inscire(module1)
-apprenant1.inscire(module2)
+Micka = Apprenant("Micka")
+Mioty = Apprenant("Mioty")
 
-apprenant2.inscire(module1)
-apprenant2.inscire(module3)
+Micka.s_inscrire(python_dev)
+Micka.s_inscrire(web_formation)
+Mioty.s_inscrire(python_dev)
+Mioty.s_inscrire(web_formation)
 
-
-print("Apprenant1")
-apprenant1.afficher_module()
-print("Apprenant2")
-apprenant2.afficher_module()            
-                        
-        
-     
-        
-     
-         
+Micka.afficher_parcours()
+Mioty.afficher_parcours()                            
